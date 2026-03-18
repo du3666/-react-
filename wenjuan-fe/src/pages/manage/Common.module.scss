@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  align-items: center;
+  .left {
+    flex: 1;
+  }
+  .right {
+    flex: 1;
+    text-align: right;
+    // align-items: center;
+  }
+}
+.content {
+  margin-top: 20px;
+}
+.footer {
+  text-align: center;
+}

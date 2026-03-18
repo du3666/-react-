@@ -1,0 +1,30 @@
+.wrapper {
+  display: flex;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+  .title {
+    flex: auto;
+    line-height: 2;
+  }
+
+  .selected {
+    color: #409eff;
+  }
+
+  .handle {
+    width: 50px;
+    text-align: end;
+    .btn {
+      opacity: 0.2;
+    }
+  }
+
+  &:hover {
+    .handle {
+      .btn {
+        opacity: 0.8;
+      }
+    }
+  }
+}

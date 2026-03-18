@@ -1,0 +1,44 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f0f2f5;
+  // overflow: hidden;
+}
+.container-wrapper {
+  flex: auto;
+  padding: 12px 0;
+}
+.content {
+  display: flex;
+  height: 100%;
+  margin: 0 24px;
+  // overflow: hidden;
+  .left {
+    width: 285px;
+    background-color: #fff;
+    padding: 0 12px;
+    overflow-y: auto;
+  }
+  .main {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    .canvas-wrapper {
+      height: 712px;
+      width: 400px;
+      //   background-color: #fff;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow: auto;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+  }
+  .right {
+    width: 300px;
+    background-color: #fff;
+    padding: 0 12px;
+  }
+}

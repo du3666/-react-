@@ -1,0 +1,17 @@
+import { Module } from '@nestjs/common';
+import { QuestionController } from './question.controller';
+import { QuestionService } from './question.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Question, QuestionSchema } from './schemas/question.schema';
+
+@Module({
+  controllers: [QuestionController],
+  providers: [QuestionService],
+  imports: [
+    MongooseModule.forFeature([
+      { schema: QuestionSchema, name: Question.name },
+    ]),
+  ],
+  exports: [QuestionService],
+})
+export class QuestionModule {}

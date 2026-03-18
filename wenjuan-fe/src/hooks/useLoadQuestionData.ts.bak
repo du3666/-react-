@@ -1,0 +1,61 @@
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useRequest } from "ahooks";
+import { getQuestionList } from "../services/question";
+
+export const useLoadingQuestionData = () => {
+  const { id } = useParams();
+  //   const [Loading, setLoading] = useState(false);
+  //   const [questionData, setQuestionData] = useState({});
+  //   useEffect(() => {
+  //     async function fetchData() {
+  //       setLoading(true);
+  //       const res = await getQuestionList(id || "");
+  //       console.log(res);
+  //       setQuestionData(res || {});
+  //       setLoading(false);
+  //     }
+  //     fetchData();
+  //   }, []);
+  //   return {
+  //     Loading,
+  //     questionData,
+  //   };
+  async function Load() {
+    const data = await getQuestionList(id || "");
+    return data || {};
+  }
+  const { loading, data, error } = useRequest(Load);
+  return {
+    loading,
+    data,
+    error,
+  };
+};
+
+// export const Edit = () => {
+//   const { id } = useParams();
+//   const [Loading, setLoading] = useState(false);
+//   const [questionData, setQuestionData] = useState({});
+//   useEffect(() => {
+//     async function fetchData() {
+//       setLoading(true);
+//       const res = await getQuestionList(id || "");
+//       console.log(res);
+//       setQuestionData(res || {});
+//       setLoading(false);
+//     }
+//     fetchData();
+//   }, [id]);
+//   return (
+//     <div>
+//       <h1>Edit page</h1>
+//       {Loading ? (
+//         <div>Loading...</div>
+//       ) : (
+//         <div>{JSON.stringify(questionData)}</div>
+//       )}
+//       {/* <div></div> */}
+//     </div>
+//   );
+// };

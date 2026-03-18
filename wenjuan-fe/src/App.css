@@ -1,0 +1,5 @@
+/* dnd-kit拖拽排序 */
+
+div[role="button"] {
+  outline: 0;
+}
